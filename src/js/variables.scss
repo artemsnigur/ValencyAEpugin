@@ -1,0 +1,82 @@
+// Design tokens - direction B, "Quiet Surfaces"
+//
+// Hierarchy comes from spacing, weight and small tone steps. No gradients, no
+// glow, no blur. The accent marks state - active, selected, focused - and is
+// never used as decoration.
+//
+// These MUST stay CSS custom properties: the theme layer rewrites them at
+// runtime when the palette, accent or radius changes. The SCSS variables below
+// hold default values only - they compile away, so nothing downstream may
+// reference them. Style against var(--token), never against $default-*.
+//
+// ---------------------------------------------------------------------------
+// The values are the Indigo palette, duplicated from PALETTES[indigo] in
+// src/js/main/components/palettes.ts on purpose: this stylesheet is what paints
+// the panel in the frame before any script has run, so the default has to exist
+// in CSS as well as in TypeScript. Change one, change the other.
+// ---------------------------------------------------------------------------
+
+// --- Surface ramp ---
+$default-ground: #111216;
+$default-surface: #1a1c22;
+$default-raised: #24262e;
+$default-rule: #363a45;
+
+// --- Ink ---
+$default-ink: #e8e9ed;
+$default-ink-2: #acafb9;
+$default-ink-3: #767a86;
+
+// --- Accent ---
+$default-accent: #506bd8;
+$default-accent-dim: #262d47;
+
+// --- Shape ---
+$default-radius: 3px; // near-square; rounded corners are a decorative reflex
+
+:root {
+  color-scheme: dark;
+
+  // The ramp steps are small, which reads clearly at the dark end and is why
+  // panels here need no border. It does not survive inversion: measured on a
+  // pale ground the same two steps give a surface-to-ground contrast of 1.1:1,
+  // which is invisible. A light mode would need its own ramp and a rule on
+  // every panel, so it is a separate design rather than a palette swap - not a
+  // variant of this one.
+  --ground: #{$default-ground};
+  --surface: #{$default-surface};
+  --raised: #{$default-raised};
+  --rule: #{$default-rule};
+
+  // Three ink levels. --ink-3 is the floor: below it contrast against
+  // --surface drops under 3:1 and small labels stop being readable.
+  --ink: #{$default-ink};
+  --ink-2: #{$default-ink-2};
+  --ink-3: #{$default-ink-3};
+
+  --accent: #{$default-accent};
+  --accent-dim: #{$default-accent-dim};
+
+  --radius: #{$default-radius};
+
+  // ---------------------------------------------------------------------------
+  // Compatibility aliases.
+  //
+  // The panel is converted to B one tab at a time. Rather than leave half of it
+  // on the old pink-to-purple scheme while that happens, the old token names
+  // are derived from the new ones, so every surface picks up the new colours at
+  // once and the work left in each tab is structure and spacing.
+  //
+  // --grad-start and --grad-end resolve to the same colour, so every remaining
+  // gradient renders as a flat accent fill. --glow resolves to transparent, so
+  // every remaining glow disappears. Both are deleted for real as each tab is
+  // converted, and this block goes with the last of them.
+  // ---------------------------------------------------------------------------
+  --bg-color: var(--ground);
+  --panel-bg: var(--surface);
+  --text-color: var(--ink);
+  --grad-start: var(--accent);
+  --grad-end: var(--accent);
+  --grad-angle: 0deg;
+  --glow: transparent;
+}
